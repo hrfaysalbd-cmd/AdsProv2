@@ -1,0 +1,114 @@
+/**
+ * AdsCampaignPro v2.0.0
+ * Public CSS for Ad Wrappers, Placement, and Controls
+ * (Milestones 3, 4)
+ */
+
+/* Base Wrapper */
+.adcp-campaign-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    opacity: 0; /* Hidden by default, JS reveals */
+    transition: opacity 0.3s ease, height 0.3s ease, min-height 0.3s ease;
+    overflow: hidden; /* Contains content */
+}
+
+/* Ensure embed content scales */
+.adcp-campaign-wrapper .adcp-content-inner > * {
+    max-width: 100%;
+}
+.adcp-campaign-wrapper .adcp-content-inner iframe,
+.adcp-campaign-wrapper .adcp-content-inner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+}
+
+/* M3: Placement Styles */
+.adcp-fixed-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+}
+.adcp-fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+}
+.adcp-selector-placed {
+    margin: 15px 0;
+}
+
+/* M4: Controls Wrapper */
+.adcp-controls-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 4px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+    min-height: 26px; /* 18px + 4px*2 padding */
+}
+.adcp-control-btn {
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    padding: 0;
+    border: 1px solid #aaa;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.adcp-control-btn:hover {
+    opacity: 1;
+}
+
+/* Control button icons (using CSS) */
+.adcp-control-close::before { content: '×'; }
+.adcp-control-minimize::before { content: '−'; }
+.adcp-control-info::before { content: 'i'; font-style: italic; font-weight: bold; }
+.adcp-minimized .adcp-control-minimize::before { content: '+'; }
+
+
+/* M4: Info Panel */
+.adcp-info-panel {
+    display: none;
+    padding: 10px;
+    background: #f9f9f9;
+    border-top: 1px solid #eee;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* M4: State Classes */
+.adcp-closed {
+    display: none !important;
+}
+.adcp-minimized .adcp-content-inner {
+    display: none;
+}
+.adcp-minimized .adcp-info-panel {
+    display: none;
+}
+.adcp-info-visible .adcp-info-panel {
+    display: block;
+}
